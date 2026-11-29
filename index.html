@@ -8,144 +8,920 @@
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ================= ERROR & VALIDATION STYLES ================= */
-    .error {
-      color: #e74c3c !important;
-      font-size: 0.85rem;
-      font-weight: bold;
-      display: block;
-      margin-top: 4px;
-    }
-    input.input-error, select.input-error {
-      border: 2px solid #e74c3c !important;
-      background-color: #fdf2f2;
+    /* ================= DESIGN TOKENS (ORANGE & BLUE PRO THEME) ================= */
+    :root {
+      --blue-950: #071428;
+      --blue-900: #0c2344;
+      --blue-800: #133566;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50: #f0f6ff;
+
+      --orange-600: #ea580c;
+      --orange-500: #f97316;
+      --orange-400: #fb923c;
+      --orange-100: #ffedd5;
+      --orange-50: #fff7ed;
+
+      --wa-green: #22c55e;
+      --wa-green-dark: #16a34a;
+      --fb-blue: #1877f2;
+      --danger: #dc2626;
+
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --surface: #ffffff;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 4px 14px rgba(12, 35, 68, 0.06);
+      --shadow-md: 0 12px 30px rgba(12, 35, 68, 0.10);
+      --shadow-lg: 0 20px 50px rgba(7, 20, 40, 0.22);
     }
 
-    /* ================= STYLES FOR PRICING SECTION ================= */
-    .price-card {
-      background: #ffffff;
-      border: 2px solid #f1c40f;
-      border-radius: 12px;
-      padding: 20px;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--blue-50) 0%, #ffffff 45%, var(--orange-50) 100%);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin-inline: auto;
+    }
+
+    /* ================= VISITOR BAR ================= */
+    .visitor-counter-banner {
+      background: linear-gradient(90deg, var(--blue-950), var(--blue-900), var(--orange-600));
+      color: #fff;
       text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .visitor-counter-banner #visitorCount {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffedd5;
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-inline: 4px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(12, 35, 68, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--orange-500);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+    }
+    .brand-text {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--blue-900);
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      line-height: 1;
+    }
+    .brand-text em {
+      font-style: normal;
+      color: var(--orange-500);
+    }
+    .brand-text small {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--blue-100);
+      color: var(--blue-800);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-inline-start: 4px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .main-nav a {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--blue-900);
+      transition: color 0.2s ease;
+    }
+    .main-nav a:hover {
+      color: var(--orange-500);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--blue-900);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-switch button.active {
+      background: linear-gradient(135deg, var(--blue-700), var(--orange-500));
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .nav-toggle span {
+      display: block;
+      height: 2.5px;
+      width: 100%;
+      background: var(--blue-900);
+      border-radius: 4px;
+      transition: 0.25s;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-align: center;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.88rem;
+    }
+    .btn-lg {
+      padding: 13px 26px;
+      font-size: 1rem;
+    }
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.32);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 28px rgba(234, 88, 12, 0.42);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+    }
+    .btn-whatsapp:hover {
+      box-shadow: 0 14px 28px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-facebook {
+      background: var(--fb-blue);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.28);
+    }
+
+    /* ================= HERO (ORANGE & BLUE GRADIENT) ================= */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(249, 115, 22, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.45) 0%, transparent 50%),
+        linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 48%, #1a3a6b 72%, var(--orange-600) 100%);
+      color: #fff;
+      padding: 72px 0 80px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffedd5;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-stats li {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      min-width: 125px;
+    }
+    .hero-stats strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--orange-400);
+      line-height: 1.2;
+    }
+    .hero-stats span {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-media {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-logo-ring {
+      padding: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange-500), var(--blue-600));
+      box-shadow: 0 24px 60px rgba(7, 20, 40, 0.45);
+      max-width: 340px;
+      width: 100%;
+    }
+    .hero-logo-ring img {
+      border-radius: 50%;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 6px solid var(--blue-950);
+    }
+
+    /* ================= SECTIONS ================= */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--orange-600);
+      background: var(--orange-100);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .section-kicker.light-kicker {
+      background: rgba(249, 115, 22, 0.2);
+      color: var(--orange-400);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 900;
+      color: var(--blue-950);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .section-title.light {
+      color: #fff;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    /* ================= COURSE INFO & PRICING ================= */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-100);
+    }
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-50), var(--orange-50));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+    .info-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-900);
+      margin-bottom: 6px;
+    }
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .price-card {
+      background: linear-gradient(160deg, #ffffff 0%, var(--orange-50) 100%);
+      border: 2px solid var(--orange-500);
+      text-align: center;
+    }
+    .price-card .info-icon {
+      margin-inline: auto;
+      background: var(--orange-100);
     }
     .price-box-wrapper {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
-      margin: 15px 0 10px 0;
+      gap: 12px;
+      margin: 14px 0 8px;
       flex-wrap: wrap;
     }
     .price-box-old {
-      background: #f8d7da;
-      color: #721c24;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 1.15rem;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 5px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
       font-weight: 700;
       text-decoration: line-through;
-      text-decoration-thickness: 3px;
-      text-decoration-color: #dc3545;
+      text-decoration-thickness: 2.5px;
+      text-decoration-color: var(--danger);
     }
     .price-box-new {
-      background: #e8f8f5;
-      color: #117a65;
-      padding: 8px 18px;
-      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: var(--radius-sm);
       font-size: 1.4rem;
       font-weight: 900;
-      border: 1px solid #a3e4d7;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
     }
     .price-caption {
       font-size: 0.88rem;
-      color: #555;
+      color: var(--text-muted);
       margin-top: 6px;
-      line-height: 1.5;
     }
     .hourly-badge {
       display: inline-block;
-      margin-top: 8px;
-      background: #27ae60;
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
       color: #fff;
-      padding: 4px 12px;
-      border-radius: 20px;
+      padding: 5px 14px;
+      border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    /* Registration Banner Styling */
-    .price-banner {
-      background: #1e272e;
-      color: #fff;
-      padding: 15px;
-      border-radius: 10px;
-      margin: 15px 0;
-      text-align: center;
-    }
-    .price-banner .old-p {
-      text-decoration: line-through;
-      text-decoration-color: #e74c3c;
-      text-decoration-thickness: 2px;
-      color: #bdc3c7;
-      margin-left: 10px;
-      font-size: 1rem;
-    }
-    .price-banner .new-p {
-      color: #f1c40f;
-      font-size: 1.3rem;
       font-weight: 800;
     }
 
-    /* Visitor Banner */
-    .visitor-counter-banner {
-      background: #111;
+    /* ================= BENEFITS (BLUE-ORANGE DARK SECTION) ================= */
+    .section-dark {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(249, 115, 22, 0.28) 0%, transparent 40%),
+        linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 60%, var(--blue-800) 100%);
       color: #fff;
-      text-align: center;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      border-bottom: 1px solid #333;
-    }
-    .visitor-counter-banner span {
-      color: #f1c40f;
-      font-weight: bold;
     }
 
-    /* ================= CB STYLES ================= */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-400);
+    }
+    .benefit-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--orange-400);
+      margin-bottom: 10px;
+    }
+    .benefit-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .benefit-card p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.94rem;
+    }
+
+    /* ================= TEACHERS ================= */
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .teacher-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .teacher-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .teacher-photo {
+      position: relative;
+      height: 310px;
+      background: linear-gradient(135deg, var(--blue-900), var(--orange-500));
+      overflow: hidden;
+    }
+    .teacher-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .teacher-badge {
+      position: absolute;
+      bottom: 14px;
+      inset-inline-start: 14px;
+      background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .teacher-body {
+      padding: 24px;
+    }
+    .teacher-body h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--blue-900);
+      margin-bottom: 8px;
+    }
+    .teacher-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================= REGISTRATION SECTION ================= */
+    .section-tint {
+      background: linear-gradient(135deg, #e8f1ff 0%, #fff4eb 100%);
+      border-top: 1px solid rgba(12, 35, 68, 0.06);
+      border-bottom: 1px solid rgba(234, 88, 12, 0.08);
+    }
+
+    .register-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .price-banner {
+      background: linear-gradient(135deg, var(--blue-950), var(--blue-800));
+      color: #fff;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      margin: 20px 0;
+      text-align: center;
+      border: 2px solid rgba(249, 115, 22, 0.45);
+      box-shadow: var(--shadow-md);
+    }
+    .price-banner .old-p {
+      text-decoration: line-through;
+      text-decoration-color: #f87171;
+      text-decoration-thickness: 2px;
+      color: #cbd5e1;
+      margin-inline-end: 10px;
+      font-size: 1.05rem;
+    }
+    .price-banner .new-p {
+      color: var(--orange-400);
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .register-steps {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .register-steps li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(12, 35, 68, 0.08);
+    }
+    .register-steps li span {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-700), var(--orange-500));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .register-steps li p {
+      font-weight: 700;
+      color: var(--blue-900);
+      font-size: 0.95rem;
+    }
+
+    .reg-form {
+      background: var(--surface);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(12, 35, 68, 0.08);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--blue-900);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .error {
+      color: var(--danger) !important;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: block;
+      margin-top: 4px;
+    }
+    input.input-error, select.input-error {
+      border: 2px solid var(--danger) !important;
+      background-color: #fef2f2;
+    }
+
+    .agree {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-top: 4px;
+    }
+    .agree input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--orange-500);
+    }
+
+    .submit-hint {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--orange-600);
+      margin: 16px 0 10px;
+    }
+
+    .form-success {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      text-align: center;
+    }
+    .success-title {
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 6px;
+    }
+    .form-success p {
+      font-size: 0.92rem;
+      color: #15803d;
+      margin-bottom: 12px;
+    }
+
+    /* ================= FACEBOOK BAND ================= */
+    .fb-band {
+      background: linear-gradient(135deg, var(--blue-900), var(--orange-600));
+      color: #fff;
+      padding: 46px 0;
+    }
+    .fb-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .fb-inner h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .fb-inner p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--blue-950);
+      color: #e2e8f0;
+      padding: 56px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 1fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand img {
+      border-radius: 50%;
+      border: 2px solid var(--orange-500);
+      margin-bottom: 12px;
+    }
+    .footer-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .footer-links, .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .footer-links h4, .footer-contact h4 {
+      color: var(--orange-400);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .footer-links a:hover {
+      color: var(--orange-400);
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    /* ================= FLOATING WHATSAPP ================= */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-end: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42);
+      z-index: 900;
+      transition: transform 0.2s ease;
+    }
+    .wa-float:hover {
+      transform: scale(1.08);
+    }
+    .wa-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    /* ================= CB ADMIN PANEL ================= */
     .admin-link-btn {
       background: transparent;
-      border: 1px dashed #f1c40f;
-      color: #f1c40f;
-      padding: 5px 12px;
-      border-radius: 5px;
+      border: 1px dashed var(--orange-400);
+      color: var(--orange-400);
+      padding: 5px 14px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
       font-family: inherit;
-      margin-top: 10px;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
     .admin-link-btn:hover {
-      background: #f1c40f;
-      color: #111;
+      background: var(--orange-500);
+      color: #fff;
+      border-color: var(--orange-500);
     }
 
     .modal-overlay {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
+      inset: 0;
+      background: rgba(7, 20, 40, 0.78);
+      backdrop-filter: blur(5px);
       z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 15px;
+      padding: 16px;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
     .modal-overlay.active {
       opacity: 1;
@@ -154,14 +930,13 @@
 
     .modal-card {
       background: #fff;
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 1000px;
+      max-width: 1040px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      padding: 25px;
-      position: relative;
+      box-shadow: var(--shadow-lg);
+      padding: 26px;
       direction: rtl;
     }
     .modal-card.login-card {
@@ -172,73 +947,80 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid #eee;
+      border-bottom: 2px solid var(--blue-50);
       padding-bottom: 12px;
       margin-bottom: 20px;
     }
     .modal-header h3 {
-      margin: 0;
-      color: #1e272e;
-      font-size: 1.4rem;
+      color: var(--blue-950);
+      font-size: 1.35rem;
     }
     .close-modal {
-      background: none;
+      background: var(--blue-50);
       border: none;
-      font-size: 1.8rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      line-height: 1;
       cursor: pointer;
-      color: #777;
+      color: var(--blue-900);
     }
-    .close-modal:hover { color: #e74c3c; }
+    .close-modal:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
 
     .dash-stats-bar {
       display: flex;
-      gap: 15px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
     .dash-stat-item {
-      background: #f8f9fa;
-      border-right: 4px solid #f1c40f;
-      padding: 10px 20px;
-      border-radius: 6px;
+      background: var(--blue-50);
+      border-inline-start: 4px solid var(--orange-500);
+      padding: 12px 20px;
+      border-radius: 10px;
       flex: 1;
       min-width: 180px;
     }
-    .dash-stat-item span { display: block; font-size: 0.85rem; color: #666; }
-    .dash-stat-item strong { font-size: 1.5rem; color: #1e272e; }
+    .dash-stat-item span { display: block; font-size: 0.85rem; color: var(--text-muted); }
+    .dash-stat-item strong { font-size: 1.6rem; color: var(--blue-950); }
 
     .dash-controls {
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
     .dash-search-input {
-      padding: 8px 15px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+      padding: 9px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       font-family: inherit;
-      width: 250px;
+      width: 260px;
     }
     .dash-btn {
-      padding: 8px 15px;
+      padding: 9px 15px;
       border: none;
-      border-radius: 6px;
+      border-radius: 10px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
       font-family: inherit;
       transition: 0.2s;
+      color: #fff;
     }
-    .dash-btn-excel { background: #27ae60; color: #fff; }
-    .dash-btn-pass { background: #3498db; color: #fff; }
-    .dash-btn-clear { background: #e74c3c; color: #fff; }
+    .dash-btn-excel { background: #16a34a; }
+    .dash-btn-pass { background: var(--blue-600); }
+    .dash-btn-clear { background: var(--danger); }
 
     .table-wrapper {
       overflow-x: auto;
-      max-height: 450px;
-      border: 1px solid #eee;
-      border-radius: 8px;
+      max-height: 440px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
     .dash-table {
       width: 100%;
@@ -247,24 +1029,24 @@
       text-align: right;
     }
     .dash-table th, .dash-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #eee;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     .dash-table th {
-      background: #1e272e;
+      background: var(--blue-950);
       color: #fff;
       position: sticky;
       top: 0;
     }
-    .dash-table tr:hover { background: #f9f9f9; }
+    .dash-table tr:hover { background: var(--blue-50); }
 
     .pass-change-box {
-      background: #f8f9fa;
-      border: 1px solid #ddd;
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 20px;
+      background: var(--orange-50);
+      border: 1px solid var(--orange-100);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
       display: none;
     }
     .pass-change-box.active { display: block; }
@@ -274,21 +1056,73 @@
       gap: 10px;
       margin-top: 10px;
     }
+    .pass-change-grid input {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .register-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        order: -1;
+      }
+      .hero-logo-ring {
+        max-width: 220px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+      .main-nav.open {
+        display: flex;
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      .header-cta {
+        display: none;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .reg-form {
+        padding: 22px;
+      }
+    }
   </style>
 </head>
 <body>
 
   <div class="visitor-counter-banner">
-    👁️ <span data-ar="عدد زوار الموقع الإجمالي:" data-en="Total Website Visits:">عدد زوار الموقع الإجمالي:</span> 
+    👁️ <span data-ar="عدد زوار الموقع الإجمالي:" data-en="Total Website Visits:">عدد زوار الموقع الإجمالي:</span>
     <span id="visitorCount">1</span> <span data-ar="زيارة" data-en="visits">زيارة</span>
   </div>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <img src="assets/logo.jpg" alt="SPEAKEASY logo" class="brand-logo" width="48" height="48">
+        <img src="assets/logo.jpg" alt="SPEAKEASY logo" class="brand-logo" width="46" height="46">
         <span class="brand-text">SPEAK<em>EASY</em><small data-ar="أونلاين" data-en="ONLINE">أونلاين</small></span>
       </a>
+
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="#course" data-ar="الدورة" data-en="Course">الدورة</a>
         <a href="#benefits" data-ar="المزايا" data-en="Benefits">المزايا</a>
@@ -296,13 +1130,14 @@
         <a href="#register" data-ar="التسجيل" data-en="Register">التسجيل</a>
         <a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
       </nav>
+
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language / اللغة">
           <button type="button" data-lang-btn="ar" class="active">العربية</button>
           <button type="button" data-lang-btn="en">English</button>
         </div>
-        <a href="#register" class="btn btn-gold btn-sm" data-ar="سجل الآن" data-en="Register Now">سجل الآن</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <a href="#register" class="btn btn-primary btn-sm header-cta" data-ar="سجل الآن" data-en="Register Now">سجل الآن</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -316,8 +1151,8 @@
         <h1 data-ar="طور لغتك الإنجليزية وتحدث بثقة مع SPEAKEASY" data-en="Improve your English speaking skills and communicate with confidence with SPEAKEASY">طور لغتك الإنجليزية وتحدث بثقة مع SPEAKEASY</h1>
         <p class="hero-sub" data-ar="دورة المحادثة وتحسين المستوى — 12 ساعة مباشرة أونلاين مع مدربين محترفين، من أي ولاية في الجزائر." data-en="Conversation & level-improvement course — 12 live hours online with professional teachers, from any wilaya in Algeria.">دورة المحادثة وتحسين المستوى — 12 ساعة مباشرة أونلاين مع مدربين محترفين، من أي ولاية في الجزائر.</p>
         <div class="hero-cta">
-          <a href="#register" class="btn btn-gold btn-lg" data-ar="سجل الآن / Register Now" data-en="Register Now / سجل الآن">سجل الآن / Register Now</a>
-          <a href="https://wa.me/213781610793?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%8D%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20SPEAKEASY%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%8BD8%A7%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+          <a href="#register" class="btn btn-primary btn-lg" data-ar="سجل الآن" data-en="Register Now">سجل الآن</a>
+          <a id="heroWaBtn" href="https://wa.me/213781610793" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
             <span data-ar="تواصل واتساب" data-en="WhatsApp Us">تواصل واتساب</span>
           </a>
@@ -330,7 +1165,7 @@
       </div>
       <div class="hero-media">
         <div class="hero-logo-ring">
-          <img src="assets/logo.jpg" alt="SPEAKEASY — Online English Academy" width="420" height="420">
+          <img src="assets/logo.jpg" alt="SPEAKEASY — Online English Academy" width="340" height="340">
         </div>
       </div>
     </div>
@@ -372,14 +1207,12 @@
         <div class="info-card price-card">
           <div class="info-icon">💰</div>
           <h3 data-ar="السعر والتخفيض" data-en="Discounted Price">السعر والتخفيض</h3>
-          
           <div class="price-box-wrapper">
             <div class="price-box-old">12000 دج</div>
             <div class="price-box-new">9600 دج</div>
           </div>
-
           <p class="price-caption" data-ar="(تسعمائة وستين ألف) للدورة كاملة (12 ساعة)" data-en="Full course (12 hours)">(تسعمائة وستين ألف) للدورة كاملة (12 ساعة)</p>
-          <div class="hourly-badge" data-ar="💡 400 دج (اربعين الف) للساعة" data-en="💡 400 DZD per hour">💡 400 دج (اربعين الف) للساعة</div>
+          <div class="hourly-badge" data-ar="💡 400 دج (أربعين ألف) للساعة" data-en="💡 400 DZD per hour">💡 400 دج (أربعين ألف) للساعة</div>
         </div>
       </div>
     </div>
@@ -387,7 +1220,7 @@
 
   <section class="section section-dark" id="benefits">
     <div class="container">
-      <p class="section-kicker gold" data-ar="لماذا SPEAKEASY؟" data-en="Why SPEAKEASY?">لماذا SPEAKEASY؟</p>
+      <p class="section-kicker light-kicker" data-ar="لماذا SPEAKEASY؟" data-en="Why SPEAKEASY?">لماذا SPEAKEASY؟</p>
       <h2 class="section-title light" data-ar="ماذا ستستفيد من الدورة؟" data-en="What will you gain from this course?">ماذا ستستفيد من الدورة؟</h2>
       <div class="benefits-grid">
         <div class="benefit-card">
@@ -451,14 +1284,14 @@
         <p class="section-kicker" data-ar="احجز مقعدك" data-en="Save your seat">احجز مقعدك</p>
         <h2 class="section-title" data-ar="استمارة التسجيل" data-en="Registration Form">استمارة التسجيل</h2>
         <p data-ar="املأ الاستمارة وسيتم تحويلك مباشرة إلى واتساب لتأكيد تسجيلك. المقاعد محدودة!" data-en="Fill in the form and you will be redirected to WhatsApp to confirm your registration. Seats are limited!">املأ الاستمارة وسيتم تحويلك مباشرة إلى واتساب لتأكيد تسجيلك. المقاعد محدودة!</p>
-        
+
         <div class="price-banner">
           <span data-ar="سعر الدورة بعد التخفيض" data-en="Discounted Course Price">سعر الدورة بعد التخفيض</span>
           <div style="margin: 8px 0;">
             <span class="old-p">12000 دج</span>
             <span class="new-p">9600 دج</span>
           </div>
-          <small style="display:block; font-size:0.8rem; color:#ddd;" data-ar="(تسعمائة وستين ألف - 400 دج (اربعين الف) للساعة)" data-en="(9600 DZD - 400 DZD/hour)">(تسعمائة وستين ألف - 400 دج (اربعين الف) للساعة)</small>
+          <small style="display:block; font-size:0.84rem; color:#e2e8f0;" data-ar="(تسعمائة وستين ألف — 400 دج للساعة)" data-en="(9600 DZD — 400 DZD/hour)">(تسعمائة وستين ألف — 400 دج للساعة)</small>
         </div>
 
         <ul class="register-steps">
@@ -603,16 +1436,16 @@
         <small class="error" data-error-for="agree"></small>
 
         <p class="submit-hint">👆 <span data-ar="اضغط تأكيد التسجيل عبر الواتساب" data-en="Press Confirm Registration via WhatsApp">اضغط تأكيد التسجيل عبر الواتساب</span></p>
-        
+
         <button type="submit" id="submitRegBtn" class="btn btn-whatsapp btn-lg btn-block">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
           <span data-ar="تأكيد التسجيل عبر واتساب" data-en="Confirm Registration via WhatsApp">تأكيد التسجيل عبر واتساب</span>
         </button>
 
-        <div class="form-success" id="formSuccess" hidden style="margin-top:20px;">
+        <div class="form-success" id="formSuccess" hidden>
           <p class="success-title" data-ar="تم حفظ التسجيل بنجاح وتحويلك للواتساب! ✅" data-en="Registration saved & redirecting to WhatsApp! ✅">تم حفظ التسجيل بنجاح وتحويلك للواتساب! ✅</p>
           <p data-ar="تم فتح الواتساب في نافذة جديدة. إن لم يُفتح تلقائيًا استعمل الزر أدناه." data-en="WhatsApp opened. If not, use the button below.">تم فتح الواتساب في نافذة جديدة. إن لم يُفتح تلقائيًا استعمل الزر أدناه.</p>
-          <a href="#" id="waFallback" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <a href="#" id="waFallback" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
             <span data-ar="فتح واتساب مجددًا" data-en="Open WhatsApp again">فتح واتساب مجددًا</span>
           </a>
         </div>
@@ -636,7 +1469,7 @@
   <footer class="site-footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/logo.jpg" alt="SPEAKEASY logo" width="64" height="64">
+        <img src="assets/logo.jpg" alt="SPEAKEASY logo" width="60" height="60">
         <p class="footer-name">SPEAKEASY</p>
         <p data-ar="أكاديمية أونلاين لتطوير المحادثة باللغة الإنجليزية والتحدث بثقة." data-en="Online academy for English conversation skills and confident speaking.">أكاديمية أونلاين لتطوير المحادثة باللغة الإنجليزية والتحدث بثقة.</p>
       </div>
@@ -649,9 +1482,9 @@
       </div>
       <div class="footer-contact">
         <h4 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
-        <a class="btn btn-whatsapp btn-sm" href="https://wa.me/213781610793" target="_blank" rel="noopener">
+        <a id="footerWaBtn" class="btn btn-whatsapp btn-sm" href="https://wa.me/213781610793" target="_blank" rel="noopener">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
-          <span dir="ltr">+213 781 61 07 93</span>
+          <span id="footerWaDisplay" dir="ltr">+213 781 61 07 93</span>
         </a>
         <a class="btn btn-facebook btn-sm" href="https://www.facebook.com/profile.php?id=61584055100774" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
@@ -665,7 +1498,7 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/213781610793" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <a id="floatWaBtn" href="https://wa.me/213781610793" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
   </a>
 
@@ -677,12 +1510,12 @@
         <button type="button" class="close-modal">&times;</button>
       </div>
       <form id="adminLoginForm">
-        <div class="field" style="margin-bottom: 15px;">
+        <div class="field">
           <label for="adminPasswordInput">أدخل الرقم السري لـ CB:</label>
-          <input type="password" id="adminPasswordInput" placeholder="الرقم السري" style="width: 100%; padding: 10px; border-radius:6px; border:1px solid #ccc;">
+          <input type="password" id="adminPasswordInput" placeholder="الرقم السري">
           <small class="error" id="loginError"></small>
         </div>
-        <button type="submit" class="btn btn-gold btn-block">دخول</button>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
       </form>
     </div>
   </div>
@@ -713,7 +1546,7 @@
           <input type="password" id="newPassInput" placeholder="الكلمة السرية الجديدة">
           <input type="password" id="confirmPassInput" placeholder="تأكيد الكلمة السرية الجديدة">
         </div>
-        <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center;">
+        <div style="margin-top: 12px; display: flex; gap: 10px; align-items: center;">
           <button type="button" class="dash-btn dash-btn-excel" id="saveNewPassBtn">حفظ الرقم السري الجديد</button>
           <small id="passChangeMsg" style="font-weight:bold;"></small>
         </div>
@@ -721,7 +1554,7 @@
 
       <div class="dash-controls">
         <input type="text" id="dashSearch" class="dash-search-input" placeholder="🔍 بحث بالاسم، الهاتف، الولاية...">
-        <div style="display: flex; gap: 8px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="dash-btn dash-btn-pass" id="togglePassBoxBtn">⚙️ تغيير الرقم السري</button>
           <button type="button" class="dash-btn dash-btn-excel" id="exportCsvBtn">📥 تصدير Excel (CSV)</button>
           <button type="button" class="dash-btn dash-btn-clear" id="clearAllBtn">🗑️ مسح الكل</button>
@@ -744,23 +1577,100 @@
               <th>إجراءات</th>
             </tr>
           </thead>
-          <tbody id="dashTableBody">
-          </tbody>
+          <tbody id="dashTableBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
   <script>
-    // ================= GOOGLE SHEETS SCRIPT URL =================
+    // ================= CENTRAL CONFIGURATION =================
+    // Change this single number to update every WhatsApp button & form link on the page:
+    const WHATSAPP_NUMBER = "213781610793";
+    const WHATSAPP_DISPLAY = "+213 781 61 07 93";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcrQAnnRI72c_NMzPng4l7pltcf0sX4Df8fETNPY9L1PipHWGNB5O-M3VgGL4o7Tk7/exec";
 
+    // Build a clean wa.me link
+    function buildWhatsAppUrl(phone, text = "") {
+      const base = `https://wa.me/${phone}`;
+      return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+    }
+
+    // Format Algerian numbers (e.g. 0550123456 -> 213550123456) for WhatsApp links in CB dashboard
+    function formatAlgerianWhatsApp(rawPhone) {
+      let digits = (rawPhone || "").replace(/[^0-9]/g, "");
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.startsWith("0") && digits.length === 10) digits = "213" + digits.slice(1);
+      return digits;
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
-      // 1. Visitor Counter
+      let currentLang = "ar";
+
+      // Wire all static WhatsApp links to WHATSAPP_NUMBER
+      function syncStaticWhatsAppLinks() {
+        const inquiryText = currentLang === "ar"
+          ? "السلام عليكم SPEAKEASY، أريد الاستفسار عن دورة المحادثة باللغة الإنجليزية."
+          : "Hello SPEAKEASY, I would like to inquire about the online English conversation course.";
+
+        const heroWaBtn = document.getElementById("heroWaBtn");
+        const footerWaBtn = document.getElementById("footerWaBtn");
+        const floatWaBtn = document.getElementById("floatWaBtn");
+        const footerWaDisplay = document.getElementById("footerWaDisplay");
+
+        if (heroWaBtn) heroWaBtn.href = buildWhatsAppUrl(WHATSAPP_NUMBER, inquiryText);
+        if (footerWaBtn) footerWaBtn.href = buildWhatsAppUrl(WHATSAPP_NUMBER, inquiryText);
+        if (floatWaBtn) floatWaBtn.href = buildWhatsAppUrl(WHATSAPP_NUMBER, inquiryText);
+        if (footerWaDisplay) footerWaDisplay.textContent = WHATSAPP_DISPLAY;
+      }
+
+      // ================= LANGUAGE SWITCHER (AR / EN) =================
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+          el.textContent = el.getAttribute(`data-${lang}`);
+        });
+
+        document.querySelectorAll("[data-ar-ph][data-en-ph]").forEach(el => {
+          el.placeholder = el.getAttribute(`data-${lang}-ph`);
+        });
+
+        document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
+        });
+
+        syncStaticWhatsAppLinks();
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang-btn")));
+      });
+
+      syncStaticWhatsAppLinks();
+
+      // ================= MOBILE NAVIGATION =================
+      const navToggle = document.getElementById("navToggle");
+      const mainNav = document.getElementById("mainNav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = mainNav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        mainNav.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // ================= VISITOR COUNTER =================
       let visits = localStorage.getItem("speakeasy_visit_count");
-      visits = visits ? parseInt(visits) + 1 : 1;
-      localStorage.setItem("speakeasy_visit_count", visits);
-      
+      visits = visits ? parseInt(visits, 10) + 1 : 1;
+      localStorage.setItem("speakeasy_visit_count", String(visits));
       const visitorElem = document.getElementById("visitorCount");
       if (visitorElem) visitorElem.textContent = visits;
 
@@ -769,7 +1679,7 @@
         localStorage.setItem("speakeasy_admin_pass", "123456");
       }
 
-      // Helper function to show errors
+      // ================= FORM VALIDATION & SUBMISSION =================
       function setFieldError(fieldId, message) {
         const errElem = document.querySelector(`[data-error-for="${fieldId}"]`);
         const inputElem = document.getElementById(fieldId);
@@ -784,7 +1694,15 @@
         if (inputElem) inputElem.classList.remove("input-error");
       }
 
-      // 2. Form Submission & Direct Registration Fix + Google Sheets Integration
+      // Clear errors automatically when the user edits a field
+      ["fullName", "phone", "age", "level", "email", "wilaya", "payment", "agree"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => clearFieldError(id));
+          el.addEventListener("change", () => clearFieldError(id));
+        }
+      });
+
       const regForm = document.getElementById("regForm");
       if (regForm) {
         regForm.addEventListener("submit", function (e) {
@@ -799,61 +1717,85 @@
           const payment = document.getElementById("payment").value;
           const agree = document.getElementById("agree").checked;
 
+          const msgs = currentLang === "ar" ? {
+            fullName: "يرجى كتابة الاسم الكامل",
+            phone: "يرجى كتابة رقم الهاتف",
+            age: "يرجى اختيار الفئة العمرية",
+            level: "يرجى اختيار مستواك في الإنجليزية",
+            email: "يرجى كتابة البريد الإلكتروني",
+            wilaya: "يرجى اختيار ولايتك",
+            payment: "يرجى اختيار طريقة الدفع",
+            agree: "يجب الموافقة على الشروط أولاً"
+          } : {
+            fullName: "Please enter your full name",
+            phone: "Please enter your phone number",
+            age: "Please select your age range",
+            level: "Please select your English level",
+            email: "Please enter your email address",
+            wilaya: "Please select your wilaya",
+            payment: "Please select a payment method",
+            agree: "You must agree to the terms first"
+          };
+
           let isValid = true;
+          let firstInvalid = null;
 
-          if (!fullName) { setFieldError("fullName", "يرجى كتابة الاسم الكامل"); isValid = false; } else { clearFieldError("fullName"); }
-          if (!phone) { setFieldError("phone", "يرجى كتابة رقم الهاتف"); isValid = false; } else { clearFieldError("phone"); }
-          if (!age) { setFieldError("age", "يرجى اختيار الفئة العمرية"); isValid = false; } else { clearFieldError("age"); }
-          if (!level) { setFieldError("level", "يرجى اختيار مستواك في الإنجليزية"); isValid = false; } else { clearFieldError("level"); }
-          if (!email) { setFieldError("email", "يرجى كتابة البريد الإلكتروني"); isValid = false; } else { clearFieldError("email"); }
-          if (!wilaya) { setFieldError("wilaya", "يرجى اختيار ولايتك"); isValid = false; } else { clearFieldError("wilaya"); }
-          if (!payment) { setFieldError("payment", "يرجى اختيار طريقة الدفع"); isValid = false; } else { clearFieldError("payment"); }
-          if (!agree) { setFieldError("agree", "يجب الموافقة على الشروط أولاً"); isValid = false; } else { clearFieldError("agree"); }
+          function check(id, condition) {
+            if (!condition) {
+              setFieldError(id, msgs[id]);
+              if (!firstInvalid) firstInvalid = document.getElementById(id);
+              isValid = false;
+            } else {
+              clearFieldError(id);
+            }
+          }
 
-          if (!isValid) return;
+          check("fullName", Boolean(fullName));
+          check("phone", Boolean(phone));
+          check("age", Boolean(age));
+          check("level", Boolean(level));
+          check("email", Boolean(email));
+          check("wilaya", Boolean(wilaya));
+          check("payment", Boolean(payment));
+          check("agree", agree);
 
-          // Create New Student Record
+          if (!isValid) {
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
           const newRecord = {
             id: Date.now(),
             timestamp: new Date().toLocaleString("ar-DZ"),
-            fullName: fullName,
-            phone: phone,
-            age: age,
-            level: level,
-            email: email,
-            wilaya: wilaya,
-            payment: payment
+            fullName,
+            phone,
+            age,
+            level,
+            email,
+            wilaya,
+            payment
           };
 
-          // A) Safe Save into localStorage for CB Panel
+          // Save locally for CB Panel
           let existingData = [];
           try {
             existingData = JSON.parse(localStorage.getItem("speakeasy_registrations") || "[]");
           } catch (err) {
             existingData = [];
           }
-
           existingData.unshift(newRecord);
           localStorage.setItem("speakeasy_registrations", JSON.stringify(existingData));
-
-          // Force CB Dashboard Refresh
           renderDashboardData();
 
-          // B) Send Registration to Google Sheets via Web App API
+          // Send to Google Sheets
           fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
-            headers: {
-              "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(newRecord)
-          }).then(() => {
-            console.log("تم إرسال التسجيل بنجاح إلى Google Sheets");
-          }).catch(err => {
-            console.error("خطأ أثناء الإرسال إلى Google Sheets:", err);
-          });
+          }).catch(err => console.error("Google Sheets error:", err));
 
-          // Prepare WhatsApp Message
+          // Build WhatsApp Registration Message addressed to WHATSAPP_NUMBER
           const waMessage = `مرحباً SPEAKEASY، أريد تأكيد تسجيلي في الدورة:
 - الاسم: ${fullName}
 - الهاتف: ${phone}
@@ -863,18 +1805,17 @@
 - الولاية: ${wilaya}
 - طريقة الدفع: ${payment}`;
 
-          const waUrl = `https://wa.me/213781610793?text=${encodeURIComponent(waMessage)}`;
+          const waUrl = buildWhatsAppUrl(WHATSAPP_NUMBER, waMessage);
 
           document.getElementById("formSuccess").hidden = false;
           document.getElementById("waFallback").href = waUrl;
 
-          // Redirect to WhatsApp
-          window.open(waUrl, "_blank");
+          window.open(waUrl, "_blank", "noopener");
           regForm.reset();
         });
       }
 
-      // 3. CB Authentication & Modal Controls
+      // ================= CB PANEL AUTH & DASHBOARD =================
       const openAdminTrigger = document.getElementById("openAdminTrigger");
       const adminLoginModal = document.getElementById("adminLoginModal");
       const adminDashboardModal = document.getElementById("adminDashboardModal");
@@ -882,20 +1823,18 @@
       const loginError = document.getElementById("loginError");
 
       if (openAdminTrigger) {
-        openAdminTrigger.addEventListener("click", function() {
-          adminLoginModal.classList.add("active");
-        });
+        openAdminTrigger.addEventListener("click", () => adminLoginModal.classList.add("active"));
       }
 
       document.querySelectorAll(".close-modal").forEach(btn => {
-        btn.addEventListener("click", function() {
+        btn.addEventListener("click", () => {
           adminLoginModal.classList.remove("active");
           adminDashboardModal.classList.remove("active");
         });
       });
 
       if (adminLoginForm) {
-        adminLoginForm.addEventListener("submit", function(e) {
+        adminLoginForm.addEventListener("submit", function (e) {
           e.preventDefault();
           const enteredPass = document.getElementById("adminPasswordInput").value;
           const currentPass = localStorage.getItem("speakeasy_admin_pass");
@@ -912,7 +1851,6 @@
         });
       }
 
-      // Render Dashboard Rows
       function renderDashboardData() {
         let regs = [];
         try {
@@ -923,7 +1861,6 @@
 
         const countElem = document.getElementById("dashTotalCount");
         const visitsElem = document.getElementById("dashVisitsCount");
-        
         if (countElem) countElem.textContent = regs.length;
         if (visitsElem) visitsElem.textContent = localStorage.getItem("speakeasy_visit_count") || "1";
 
@@ -934,7 +1871,7 @@
         const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : "";
         tbody.innerHTML = "";
 
-        const filtered = regs.filter(r => 
+        const filtered = regs.filter(r =>
           (r.fullName && r.fullName.toLowerCase().includes(searchTerm)) ||
           (r.phone && r.phone.includes(searchTerm)) ||
           (r.wilaya && r.wilaya.toLowerCase().includes(searchTerm)) ||
@@ -942,36 +1879,35 @@
         );
 
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:20px; color:#888;">لا توجد تسجيلات حظر أو جديدة حتى الآن.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:20px; color:#64748b;">لا توجد تسجيلات جديدة حتى الآن.</td></tr>`;
           return;
         }
 
         filtered.forEach((r, index) => {
+          const studentWa = formatAlgerianWhatsApp(r.phone);
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${index + 1}</td>
-            <td>${r.timestamp || ''}</td>
-            <td><strong>${r.fullName || ''}</strong></td>
-            <td><a href="https://wa.me/${(r.phone || '').replace(/[^0-9]/g, '')}" target="_blank" style="color:#27ae60; font-weight:bold; text-decoration:none;">📱 ${r.phone || ''}</a></td>
-            <td>${r.age || ''}</td>
-            <td>${r.level || ''}</td>
-            <td>${r.email || ''}</td>
-            <td>${r.wilaya || ''}</td>
-            <td>${r.payment || ''}</td>
+            <td>${r.timestamp || ""}</td>
+            <td><strong>${r.fullName || ""}</strong></td>
+            <td><a href="${buildWhatsAppUrl(studentWa)}" target="_blank" rel="noopener" style="color:#16a34a; font-weight:700;">📱 ${r.phone || ""}</a></td>
+            <td>${r.age || ""}</td>
+            <td>${r.level || ""}</td>
+            <td>${r.email || ""}</td>
+            <td>${r.wilaya || ""}</td>
+            <td>${r.payment || ""}</td>
             <td>
-              <button type="button" onclick="deleteSingleReg(${r.id})" style="background:#e74c3c; color:#fff; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;">حذف</button>
+              <button type="button" onclick="deleteSingleReg(${r.id})" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:4px 10px; cursor:pointer; font-family:inherit;">حذف</button>
             </td>
           `;
           tbody.appendChild(tr);
         });
       }
 
-      // Search Handler
       const dashSearch = document.getElementById("dashSearch");
       if (dashSearch) dashSearch.addEventListener("input", renderDashboardData);
 
-      // Global Delete Record Function
-      window.deleteSingleReg = function(id) {
+      window.deleteSingleReg = function (id) {
         if (confirm("هل أنت متأكد من حذف هذا التسجيل؟")) {
           let regs = JSON.parse(localStorage.getItem("speakeasy_registrations") || "[]");
           regs = regs.filter(r => r.id !== id);
@@ -980,10 +1916,9 @@
         }
       };
 
-      // Clear All Records
       const clearAllBtn = document.getElementById("clearAllBtn");
       if (clearAllBtn) {
-        clearAllBtn.addEventListener("click", function() {
+        clearAllBtn.addEventListener("click", function () {
           if (confirm("⚠️ تحذير: هل أنت متأكد من مسح كافة التسجيلات نهائياً؟")) {
             localStorage.setItem("speakeasy_registrations", "[]");
             renderDashboardData();
@@ -991,10 +1926,9 @@
         });
       }
 
-      // Export CSV
       const exportCsvBtn = document.getElementById("exportCsvBtn");
       if (exportCsvBtn) {
-        exportCsvBtn.addEventListener("click", function() {
+        exportCsvBtn.addEventListener("click", function () {
           const regs = JSON.parse(localStorage.getItem("speakeasy_registrations") || "[]");
           if (regs.length === 0) {
             alert("لا توجد بيانات لتصديرها!");
@@ -1003,56 +1937,51 @@
 
           let csvContent = "\uFEFFالرقم,التاريخ والوقت,الاسم الكامل,رقم الهاتف,العمر,المستوى,البريد الإلكتروني,الولاية,طريقة الدفع\n";
           regs.forEach((r, i) => {
-            csvContent += `"${i+1}","${r.timestamp}","${r.fullName}","${r.phone}","${r.age}","${r.level}","${r.email}","${r.wilaya}","${r.payment}"\n`;
+            csvContent += `"${i + 1}","${r.timestamp}","${r.fullName}","${r.phone}","${r.age}","${r.level}","${r.email}","${r.wilaya}","${r.payment}"\n`;
           });
 
           const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `مسجلي_Speakeasy_${new Date().toISOString().slice(0,10)}.csv`;
+          a.download = `مسجلي_Speakeasy_${new Date().toISOString().slice(0, 10)}.csv`;
           a.click();
         });
       }
 
-      // Password Change Logic
       const passChangeBox = document.getElementById("passChangeBox");
       const togglePassBoxBtn = document.getElementById("togglePassBoxBtn");
       if (togglePassBoxBtn) {
-        togglePassBoxBtn.addEventListener("click", function() {
-          passChangeBox.classList.toggle("active");
-        });
+        togglePassBoxBtn.addEventListener("click", () => passChangeBox.classList.toggle("active"));
       }
 
       const saveNewPassBtn = document.getElementById("saveNewPassBtn");
       if (saveNewPassBtn) {
-        saveNewPassBtn.addEventListener("click", function() {
+        saveNewPassBtn.addEventListener("click", function () {
           const oldPass = document.getElementById("oldPassInput").value;
           const newPass = document.getElementById("newPassInput").value;
           const confirmPass = document.getElementById("confirmPassInput").value;
           const msg = document.getElementById("passChangeMsg");
-
           const currentPass = localStorage.getItem("speakeasy_admin_pass");
 
           if (oldPass !== currentPass) {
-            msg.style.color = "red";
+            msg.style.color = "#dc2626";
             msg.textContent = "الرقم السري الحالي غير صحيح!";
             return;
           }
           if (!newPass || newPass.length < 4) {
-            msg.style.color = "red";
+            msg.style.color = "#dc2626";
             msg.textContent = "يجب أن يتكون الرقم السري من 4 أرقام أو أحرف على الأقل.";
             return;
           }
           if (newPass !== confirmPass) {
-            msg.style.color = "red";
+            msg.style.color = "#dc2626";
             msg.textContent = "كلمتا السر غير متطابقتين!";
             return;
           }
 
-          localStorage.setItem("speakeasy_admin_pass", n
-ewPass);
-          msg.style.color = "green";
+          localStorage.setItem("speakeasy_admin_pass", newPass);
+          msg.style.color = "#16a34a";
           msg.textContent = "تم تغيير الرقم السري لـ CB بنجاح! ✅";
 
           document.getElementById("oldPassInput").value = "";
@@ -1061,7 +1990,6 @@ ewPass);
         });
       }
 
-      // Dynamic Footer Year
       const yearElem = document.getElementById("year");
       if (yearElem) yearElem.textContent = new Date().getFullYear();
     });
