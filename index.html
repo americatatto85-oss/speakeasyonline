@@ -31,7 +31,7 @@
       --gold-200: #fde68a;
       --gold-300: #fcd34d;
       --gold-400: #fbbf24;
-      --gold-500: #eab308;
+      --gold-500: #d97706;
 
       --wa-green: #22c55e;
       --wa-green-dark: #16a34a;
@@ -40,7 +40,7 @@
 
       --text-main: #0f172a;
       --text-muted: #334155;
-      --border: #eab308;
+      --border: rgba(180, 83, 9, 0.25);
       --surface: #fffbeb;
       --radius-lg: 20px;
       --radius-md: 12px;
@@ -64,7 +64,7 @@
     body {
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       color: var(--text-main);
-      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 45%, #fcd34d 100%);
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 45%, #fbbf24 100%);
       line-height: 1.7;
       overflow-x: hidden;
       width: 100%;
@@ -105,9 +105,9 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(254, 243, 199, 0.94);
+      background: rgba(254, 240, 138, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(202, 138, 4, 0.25);
+      border-bottom: 1px solid rgba(180, 83, 9, 0.22);
     }
 
     .header-inner {
@@ -139,7 +139,7 @@
       line-height: 1;
       white-space: nowrap;
     }
-    .brand-text em { font-style: normal; color: var(--orange-500); }
+    .brand-text em { font-style: normal; color: var(--orange-600); }
     .brand-text small {
       font-family: 'Cairo', sans-serif;
       font-size: 0.7rem;
@@ -165,7 +165,7 @@
     .lang-switch {
       display: inline-flex;
       background: var(--gold-50);
-      border: 1px solid rgba(202, 138, 4, 0.35);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
     }
@@ -195,7 +195,7 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      border: 1px solid rgba(202, 138, 4, 0.45);
+      border: 1px solid var(--border);
       background: var(--gold-50);
       cursor: pointer;
       padding: 8px;
@@ -331,8 +331,8 @@
       font-size: 0.84rem;
       font-weight: 800;
       color: var(--blue-900);
-      background: rgba(255, 251, 235, 0.85);
-      border: 1px solid rgba(202, 138, 4, 0.35);
+      background: var(--gold-50);
+      border: 1px solid var(--border);
       padding: 4px 14px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -365,7 +365,7 @@
     }
     .info-card {
       background: var(--surface);
-      border: 1px solid rgba(202, 138, 4, 0.32);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow-sm);
@@ -484,7 +484,7 @@
     }
     .teacher-card {
       background: var(--surface);
-      border: 1px solid rgba(202, 138, 4, 0.32);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
@@ -542,9 +542,9 @@
 
     /* ================= REGISTRATION ================= */
     .section-tint {
-      background: linear-gradient(135deg, #fde68a 0%, #fef08a 52%, #fed7aa 100%);
-      border-top: 1px solid rgba(202, 138, 4, 0.25);
-      border-bottom: 1px solid rgba(234, 88, 12, 0.2);
+      background: linear-gradient(135deg, #fde047 0%, #fcd34d 50%, #f59e0b 100%);
+      border-top: 1px solid rgba(180, 83, 9, 0.22);
+      border-bottom: 1px solid rgba(180, 83, 9, 0.22);
     }
     .register-grid {
       display: grid;
@@ -590,7 +590,7 @@
       background: rgba(255, 251, 235, 0.92);
       padding: 12px 16px;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(202, 138, 4, 0.28);
+      border: 1px solid var(--border);
     }
     .register-steps li span {
       width: 30px;
@@ -611,7 +611,7 @@
       padding: 30px;
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
-      border: 1px solid rgba(202, 138, 4, 0.35);
+      border: 1px solid var(--border);
     }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { margin-bottom: 16px; }
@@ -767,11 +767,11 @@
         position: absolute;
         top: 100%;
         inset-inline: 0;
-        background: #fef3c7;
+        background: #fef08a;
         flex-direction: column;
         padding: 16px 20px;
         gap: 14px;
-        border-bottom: 1px solid rgba(202, 138, 4, 0.3);
+        border-bottom: 1px solid var(--border);
         box-shadow: var(--shadow-md);
         display: none;
       }
@@ -986,4 +986,534 @@
 
       <form id="regForm" class="reg-form" novalidate>
         <div class="field">
-          <label for="fullName" data-ar="الاسم الكامل *" data-en="
+          <label for="fullName" data-ar="الاسم الكامل *" data-en="Full Name *">الاسم الكامل *</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name"
+                 data-ar-ph="مثال: بن ساسية عبد الصمد" data-en-ph="e.g. Ben Sassia Abdessamad" placeholder="مثال: بن ساسية عبد الصمد">
+          <small class="error" data-error-for="fullName"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone" data-ar="رقم الهاتف *" data-en="Phone Number *">رقم الهاتف *</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr"
+                 data-ar-ph="مثال: 0550123456 أو +33..." data-en-ph="e.g. 0550123456 or +33..." placeholder="مثال: 0550123456 أو +33...">
+          <span class="hint" data-ar="يفضل الرقم المرتبط بالواتساب" data-en="Preferably your WhatsApp-connected number">يفضل الرقم المرتبط بالواتساب</span>
+          <small class="error" data-error-for="phone"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="age" data-ar="العمر *" data-en="Age *">العمر *</label>
+            <select id="age" name="age">
+              <option value="" data-ar="اختر فئتك العمرية" data-en="Select your age range">اختر فئتك العمرية</option>
+              <option value="20-30" data-ar="20 - 30 سنة" data-en="20 - 30 years">20 - 30 سنة</option>
+              <option value="31-40" data-ar="31 - 40 سنة" data-en="31 - 40 years">31 - 40 سنة</option>
+              <option value="41-50" data-ar="41 - 50 سنة" data-en="41 - 50 years">41 - 50 سنة</option>
+              <option value="50+" data-ar="أكثر من 50 سنة" data-en="More than 50 years">أكثر من 50 سنة</option>
+            </select>
+            <small class="error" data-error-for="age"></small>
+          </div>
+
+          <div class="field">
+            <label for="level" data-ar="مستواك المتوقع في الإنجليزية *" data-en="Expected English Level *">مستواك المتوقع في الإنجليزية *</label>
+            <select id="level" name="level">
+              <option value="" data-ar="اختر مستواك" data-en="Select your level">اختر مستواك</option>
+              <option value="Beginner" data-ar="مبتدئ" data-en="Beginner">مبتدئ</option>
+              <option value="Elementary" data-ar="أساسي" data-en="Elementary">أساسي</option>
+              <option value="Intermediate" data-ar="متوسط" data-en="Intermediate">متوسط</option>
+              <option value="Upper Intermediate" data-ar="فوق المتوسط" data-en="Upper Intermediate">فوق المتوسط</option>
+              <option value="Advanced" data-ar="متقدم" data-en="Advanced">متقدم</option>
+            </select>
+            <small class="error" data-error-for="level"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email" data-ar="البريد الإلكتروني *" data-en="Email Address *">البريد الإلكتروني *</label>
+          <input type="email" id="email" name="email" autocomplete="email" dir="ltr"
+                 data-ar-ph="example@mail.com" data-en-ph="example@mail.com" placeholder="example@mail.com">
+          <small class="error" data-error-for="email"></small>
+        </div>
+
+        <!-- Location Toggle -->
+        <div class="field">
+          <label data-ar="مكان الإقامة *" data-en="Location *">مكان الإقامة *</label>
+          <div class="location-toggle">
+            <label class="loc-option">
+              <input type="radio" name="locationType" value="inside" checked>
+              <span data-ar="🇩🇿 داخل الجزائر" data-en="🇩🇿 Inside Algeria">🇩🇿 داخل الجزائر</span>
+            </label>
+            <label class="loc-option">
+              <input type="radio" name="locationType" value="outside">
+              <span data-ar="🌍 خارج الجزائر" data-en="🌍 Outside Algeria">🌍 خارج الجزائر</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 69 Wilayas Dropdown -->
+        <div class="field" id="wilayaField">
+          <label for="wilaya" data-ar="الولاية (69 ولاية) *" data-en="Wilaya (69 Wilayas) *">الولاية (69 ولاية) *</label>
+          <select id="wilaya" name="wilaya">
+            <option value="" data-ar="اختر ولايتك" data-en="Select your wilaya">اختر ولايتك</option>
+            <option value="01 - Adrar - أدرار">01 - Adrar - أدرار</option>
+            <option value="02 - Chlef - الشلف">02 - Chlef - الشلف</option>
+            <option value="03 - Laghouat - الأغواط">03 - Laghouat - الأغواط</option>
+            <option value="04 - Oum El Bouaghi - أم البواقي">04 - Oum El Bouaghi - أم البواقي</option>
+            <option value="05 - Batna - باتنة">05 - Batna - باتنة</option>
+            <option value="06 - Béjaïa - بجاية">06 - Béjaïa - بجاية</option>
+            <option value="07 - Biskra - بسكرة">07 - Biskra - بسكرة</option>
+            <option value="08 - Béchar - بشار">08 - Béchar - بشار</option>
+            <option value="09 - Blida - البليدة">09 - Blida - البليدة</option>
+            <option value="10 - Bouira - البويرة">10 - Bouira - البويرة</option>
+            <option value="11 - Tamanrasset - تمنراست">11 - Tamanrasset - تمنراست</option>
+            <option value="12 - Tébessa - تبسة">12 - Tébessa - تبسة</option>
+            <option value="13 - Tlemcen - تلمسان">13 - Tlemcen - تلمسان</option>
+            <option value="14 - Tiaret - تيارت">14 - Tiaret - تيارت</option>
+            <option value="15 - Tizi Ouzou - تيزي وزو">15 - Tizi Ouzou - تيزي وزو</option>
+            <option value="16 - Alger - الجزائر">16 - Alger - الجزائر</option>
+            <option value="17 - Djelfa - الجلفة">17 - Djelfa - الجلفة</option>
+            <option value="18 - Jijel - جيجل">18 - Jijel - جيجل</option>
+            <option value="19 - Sétif - سطيف">19 - Sétif - سطيف</option>
+            <option value="20 - Saïda - سعيدة">20 - Saïda - سعيدة</option>
+            <option value="21 - Skikda - سكيكدة">21 - Skikda - سكيكدة</option>
+            <option value="22 - Sidi Bel Abbès - سيدي بلعباس">22 - Sidi Bel Abbès - سيدي بلعباس</option>
+            <option value="23 - Annaba - عنابة">23 - Annaba - عنابة</option>
+            <option value="24 - Guelma - قالمة">24 - Guelma - قالمة</option>
+            <option value="25 - Constantine - قسنطينة">25 - Constantine - قسنطينة</option>
+            <option value="26 - Médéa - المدية">26 - Médéa - المدية</option>
+            <option value="27 - Mostaganem - مستغانم">27 - Mostaganem - مستغانم</option>
+            <option value="28 - M'Sila - المسيلة">28 - M'Sila - المسيلة</option>
+            <option value="29 - Mascara - معسكر">29 - Mascara - معسكر</option>
+            <option value="30 - Ouargla - ورقلة">30 - Ouargla - ورقلة</option>
+            <option value="31 - Oran - وهران">31 - Oran - وهران</option>
+            <option value="32 - El Bayadh - البيض">32 - El Bayadh - البيض</option>
+            <option value="33 - Illizi - إليزي">33 - Illizi - إليزي</option>
+            <option value="34 - Bordj Bou Arréridj - برج بوعريريج">34 - Bordj Bou Arréridj - برج بوعريريج</option>
+            <option value="35 - Boumerdès - بومرداس">35 - Boumerdès - بومرداس</option>
+            <option value="36 - El Tarf - الطارف">36 - El Tarf - الطارف</option>
+            <option value="37 - Tindouf - تندوف">37 - Tindouf - تندوف</option>
+            <option value="38 - Tissemsilt - تيسمسيلت">38 - Tissemsilt - تيسمسيلت</option>
+            <option value="39 - El Oued - الوادي">39 - El Oued - الوادي</option>
+            <option value="40 - Khenchela - خنشلة">40 - Khenchela - خنشلة</option>
+            <option value="41 - Souk Ahras - سوق أهراس">41 - Souk Ahras - سوق أهراس</option>
+            <option value="42 - Tipaza - تيبازة">42 - Tipaza - تيبازة</option>
+            <option value="43 - Mila - ميلة">43 - Mila - ميلة</option>
+            <option value="44 - Aïn Defla - عين الدفلى">44 - Aïn Defla - عين الدفلى</option>
+            <option value="45 - Naâma - النعامة">45 - Naâma - النعامة</option>
+            <option value="46 - Aïn Témouchent - عين تموشنت">46 - Aïn Témouchent - عين تموشنت</option>
+            <option value="47 - Ghardaïa - غرداية">47 - Ghardaïa - غرداية</option>
+            <option value="48 - Relizane - غليزان">48 - Relizane - غليزان</option>
+            <option value="49 - Timimoun - تيميمون">49 - Timimoun - تيميمون</option>
+            <option value="50 - Bordj Badji Mokhtar - برج باجي مختار">50 - Bordj Badji Mokhtar - برج باجي مختار</option>
+            <option value="51 - Ouled Djellal - أولاد جلال">51 - Ouled Djellal - أولاد جلال</option>
+            <option value="52 - Béni Abbès - بني عباس">52 - Béni Abbès - بني عباس</option>
+            <option value="53 - In Salah - عين صالح">53 - In Salah - عين صالح</option>
+            <option value="54 - In Guezzam - عين قزام">54 - In Guezzam - عين قزام</option>
+            <option value="55 - Touggourt - تقرت">55 - Touggourt - تقرت</option>
+            <option value="56 - Djanet - جانت">56 - Djanet - جانت</option>
+            <option value="57 - El M'Ghair - المغير">57 - El M'Ghair - المغير</option>
+            <option value="58 - El Meniaa - المنيعة">58 - El Meniaa - المنيعة</option>
+            <option value="59 - Aflou - أفلو">59 - Aflou - أفلو</option>
+            <option value="60 - Barika - بريكة">60 - Barika - بريكة</option>
+            <option value="61 - El Kantara - القنطرة">61 - El Kantara - القنطرة</option>
+            <option value="62 - Bir El Ater - بئر العاتر">62 - Bir El Ater - بئر العاتر</option>
+            <option value="63 - El Aricha - العريشة">63 - El Aricha - العريشة</option>
+            <option value="64 - Ksar Chellala - قصر الشلالة">64 - Ksar Chellala - قصر الشلالة</option>
+            <option value="65 - Aïn Ouessara - عين وسارة">65 - Aïn Ouessara - عين وسارة</option>
+            <option value="66 - Messaad - مسعد">66 - Messaad - مسعد</option>
+            <option value="67 - Ksar El Boukhari - قصر البخاري">67 - Ksar El Boukhari - قصر البخاري</option>
+            <option value="68 - Bou Saâda - بوسعادة">68 - Bou Saâda - بوسعادة</option>
+            <option value="69 - El Abiodh Sidi Cheikh - الأبيض سيدي الشيخ">69 - El Abiodh Sidi Cheikh - الأبيض سيدي الشيخ</option>
+          </select>
+          <small class="error" data-error-for="wilaya"></small>
+        </div>
+
+        <!-- Country Text Input -->
+        <div class="field" id="countryField" hidden>
+          <label for="country" data-ar="اكتب اسم البلد *" data-en="Enter your Country *">اكتب اسم البلد *</label>
+          <input type="text" id="country" name="country"
+                 data-ar-ph="مثال: فرنسا، السعودية، كندا، الإمارات..." data-en-ph="e.g. France, Saudi Arabia, Canada..." placeholder="مثال: فرنسا، السعودية، كندا، الإمارات...">
+          <small class="error" data-error-for="country"></small>
+        </div>
+
+        <!-- Dynamic Price & Currency Callout -->
+        <div class="currency-callout" id="currencyCallout">
+          <span id="currencyLabel">💳 العملة المعتمدة: الدينار الجزائري (DZD)</span>
+          <strong id="currencyAmount">9500 دج</strong>
+        </div>
+
+        <!-- Dynamic Payment Method -->
+        <div class="field">
+          <label for="payment" data-ar="طريقة الدفع *" data-en="Payment Method *">طريقة الدفع *</label>
+          <select id="payment" name="payment"></select>
+          <span class="hint" id="paymentHint" data-ar="للمقيمين داخل الجزائر: الدفع بالدينار الجزائري (BaridiMob / CCP / نقداً)" data-en="Inside Algeria: DZD payment (BaridiMob / CCP / Cash)">للمقيمين داخل الجزائر: الدفع بالدينار الجزائري (BaridiMob / CCP / نقداً)</span>
+          <small class="error" data-error-for="payment"></small>
+        </div>
+
+        <label class="agree">
+          <input type="checkbox" id="agree" name="agree">
+          <span data-ar="أوافق على شروط التسجيل *" data-en="I agree to the registration conditions *">أوافق على شروط التسجيل *</span>
+        </label>
+        <small class="error" data-error-for="agree"></small>
+
+        <p class="submit-hint">👆 <span data-ar="اضغط تأكيد التسجيل عبر الواتساب" data-en="Press Confirm Registration via WhatsApp">اضغط تأكيد التسجيل عبر الواتساب</span></p>
+
+        <button type="submit" id="submitRegBtn" class="btn btn-whatsapp btn-lg btn-block">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
+          <span data-ar="تأكيد التسجيل عبر واتساب" data-en="Confirm Registration via WhatsApp">تأكيد التسجيل عبر واتساب</span>
+        </button>
+
+        <div class="form-success" id="formSuccess" hidden>
+          <p class="success-title" data-ar="تم حفظ التسجيل بنجاح وتحويلك للواتساب! ✅" data-en="Registration saved & redirecting to WhatsApp! ✅">تم حفظ التسجيل بنجاح وتحويلك للواتساب! ✅</p>
+          <p data-ar="تم فتح الواتساب في نافذة جديدة. إن لم يُفتح تلقائيًا استعمل الزر أدناه." data-en="WhatsApp opened. If not, use the button below.">تم فتح الواتساب في نافذة جديدة. إن لم يُفتح تلقائيًا استعمل الزر أدناه.</p>
+          <a href="#" id="waFallback" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            <span data-ar="فتح واتساب مجددًا" data-en="Open WhatsApp again">فتح واتساب مجددًا</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="fb-band">
+    <div class="container fb-inner">
+      <div>
+        <h2 data-ar="تابعنا على فيسبوك" data-en="Follow us on Facebook">تابعنا على فيسبوك</h2>
+        <p data-ar="جديد الدورات، نصائح الإنجليزية، ومواعيد الحصص — كلها على صفحتنا." data-en="New courses, English tips and session schedules — all on our page.">جديد الدورات، نصائح الإنجليزية، ومواعيد الحصص — كلها على صفحتنا.</p>
+      </div>
+      <a href="https://www.facebook.com/profile.php?id=61584055100774" target="_blank" rel="noopener" class="btn btn-facebook btn-lg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+        <span data-ar="تابعنا على فيسبوك" data-en="Follow us on Facebook">تابعنا على فيسبوك</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="SPEAKEASY logo" width="60" height="60">
+        <p class="footer-name">SPEAKEASY</p>
+        <p data-ar="أكاديمية أونلاين لتطوير المحادثة باللغة الإنجليزية والتحدث بثقة." data-en="Online academy for English conversation skills and confident speaking.">أكاديمية أونلاين لتطوير المحادثة باللغة الإنجليزية والتحدث بثقة.</p>
+      </div>
+      <div class="footer-links">
+        <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+        <a href="#course" data-ar="الدورة" data-en="Course">الدورة</a>
+        <a href="#benefits" data-ar="المزايا" data-en="Benefits">المزايا</a>
+        <a href="#teachers" data-ar="المدربون" data-en="Teachers">المدربون</a>
+        <a href="#register" data-ar="التسجيل" data-en="Register">التسجيل</a>
+      </div>
+      <div class="footer-contact">
+        <h4 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
+        <a id="footerWaBtn" class="btn btn-whatsapp btn-sm" href="https://wa.me/213781610793" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
+          <span id="footerWaDisplay" dir="ltr">+213 781 61 07 93</span>
+        </a>
+        <a class="btn btn-facebook btn-sm" href="https://www.facebook.com/profile.php?id=61584055100774" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+          <span data-ar="صفحتنا على فيسبوك" data-en="Our Facebook page">صفحتنا على فيسبوك</span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> SPEAKEASY. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">جميع الحقوق محفوظة.</span></p>
+    </div>
+  </footer>
+
+  <a id="floatWaBtn" href="https://wa.me/213781610793" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.6 1.1 1.2-4.4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5 0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10.9-10 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6L13.9 10c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.2-.9.5-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <script>
+    // ================= CENTRAL CONFIGURATION =================
+    const WHATSAPP_NUMBER = "213781610793";
+    const WHATSAPP_DISPLAY = "+213 781 61 07 93";
+    const PRICE_DZD = 9500;
+    const PRICE_USD = 70; // 9500 DZD ≈ $69.17 USD (rounded to $70 USD)
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcrQAnnRI72c_NMzPng4l7pltcf0sX4Df8fETNPY9L1PipHWGNB5O-M3VgGL4o7Tk7/exec";
+
+    function buildWhatsAppUrl(phone, text = "") {
+      const base = `https://wa.me/${phone}`;
+      return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      let currentLang = "ar";
+
+      function getLocationType() {
+        const checked = document.querySelector('input[name="locationType"]:checked');
+        return checked ? checked.value : "inside";
+      }
+
+      // ================= SYNC LOCATION, CURRENCY & PAYMENT OPTIONS =================
+      function updateLocationAndPaymentUI() {
+        const isInside = getLocationType() === "inside";
+        const wilayaField = document.getElementById("wilayaField");
+        const countryField = document.getElementById("countryField");
+        const paymentSelect = document.getElementById("payment");
+        const currencyLabel = document.getElementById("currencyLabel");
+        const currencyAmount = document.getElementById("currencyAmount");
+        const paymentHint = document.getElementById("paymentHint");
+
+        wilayaField.hidden = !isInside;
+        countryField.hidden = isInside;
+
+        clearFieldError(isInside ? "country" : "wilaya");
+        clearFieldError("payment");
+
+        paymentSelect.innerHTML = "";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = currentLang === "ar" ? "اختر طريقة الدفع" : "Select payment method";
+        paymentSelect.appendChild(defaultOpt);
+
+        if (isInside) {
+          currencyLabel.textContent = currentLang === "ar"
+            ? "💳 العملة المعتمدة: الدينار الجزائري (DZD)"
+            : "💳 Currency: Algerian Dinar (DZD)";
+          currencyAmount.textContent = `${PRICE_DZD} دج`;
+          paymentHint.textContent = currentLang === "ar"
+            ? "للمقيمين داخل الجزائر: الدفع بالدينار الجزائري (BaridiMob / CCP / نقداً)"
+            : "Inside Algeria: DZD payment (BaridiMob / CCP / Cash)";
+
+          const dzdOptions = [
+            { value: `BaridiMob (${PRICE_DZD} DZD)`, ar: "BaridiMob — بريدي موب", en: "BaridiMob" },
+            { value: `CCP (${PRICE_DZD} DZD)`, ar: "CCP — الحساب البريدي الجاري", en: "CCP" },
+            { value: `Cash (${PRICE_DZD} DZD)`, ar: "نقداً (Cash)", en: "Cash" }
+          ];
+          dzdOptions.forEach(opt => {
+            const el = document.createElement("option");
+            el.value = opt.value;
+            el.textContent = currentLang === "ar" ? opt.ar : opt.en;
+            paymentSelect.appendChild(el);
+          });
+        } else {
+          currencyLabel.textContent = currentLang === "ar"
+            ? "🌍 العملة المعتمدة لخارج الجزائر: الدولار الأمريكي (USD)"
+            : "🌍 Currency outside Algeria: US Dollar (USD)";
+          currencyAmount.textContent = `$${PRICE_USD} USD`;
+          paymentHint.textContent = currentLang === "ar"
+            ? `للمقيمين خارج الجزائر: الدفع عبر PayPal أو Visa Card بقيمة $${PRICE_USD} دولار أمريكي`
+            : `Outside Algeria: Pay via PayPal or Visa Card ($${PRICE_USD} USD)`;
+
+          const usdOptions = [
+            { value: `PayPal ($${PRICE_USD} USD)`, ar: `PayPal — باي بال ($${PRICE_USD} USD)`, en: `PayPal ($${PRICE_USD} USD)` },
+            { value: `Visa Card ($${PRICE_USD} USD)`, ar: `Visa Card — بطاقة فيزا ($${PRICE_USD} USD)`, en: `Visa Card ($${PRICE_USD} USD)` }
+          ];
+          usdOptions.forEach(opt => {
+            const el = document.createElement("option");
+            el.value = opt.value;
+            el.textContent = currentLang === "ar" ? opt.ar : opt.en;
+            paymentSelect.appendChild(el);
+          });
+        }
+      }
+
+      document.querySelectorAll('input[name="locationType"]').forEach(radio => {
+        radio.addEventListener("change", updateLocationAndPaymentUI);
+      });
+
+      // ================= STATIC WHATSAPP LINKS =================
+      function syncStaticWhatsAppLinks() {
+        const inquiryText = currentLang === "ar"
+          ? "السلام عليكم SPEAKEASY، أريد الاستفسار عن دورة المحادثة باللغة الإنجليزية."
+          : "Hello SPEAKEASY, I would like to inquire about the online English conversation course.";
+
+        ["heroWaBtn", "footerWaBtn", "floatWaBtn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = buildWhatsAppUrl(WHATSAPP_NUMBER, inquiryText);
+        });
+        const footerWaDisplay = document.getElementById("footerWaDisplay");
+        if (footerWaDisplay) footerWaDisplay.textContent = WHATSAPP_DISPLAY;
+      }
+
+      // ================= LANGUAGE SWITCHER =================
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+          el.textContent = el.getAttribute(`data-${lang}`);
+        });
+        document.querySelectorAll("[data-ar-ph][data-en-ph]").forEach(el => {
+          el.placeholder = el.getAttribute(`data-${lang}-ph`);
+        });
+        document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
+        });
+
+        syncStaticWhatsAppLinks();
+        updateLocationAndPaymentUI();
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang-btn")));
+      });
+
+      syncStaticWhatsAppLinks();
+      updateLocationAndPaymentUI();
+
+      // ================= MOBILE NAV =================
+      const navToggle = document.getElementById("navToggle");
+      const mainNav = document.getElementById("mainNav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = mainNav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        mainNav.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // ================= VISITOR COUNTER =================
+      let visits = localStorage.getItem("speakeasy_visit_count");
+      visits = visits ? parseInt(visits, 10) + 1 : 1;
+      localStorage.setItem("speakeasy_visit_count", String(visits));
+      const visitorElem = document.getElementById("visitorCount");
+      if (visitorElem) visitorElem.textContent = visits;
+
+      // ================= FORM VALIDATION & SUBMISSION =================
+      function setFieldError(fieldId, message) {
+        const errElem = document.querySelector(`[data-error-for="${fieldId}"]`);
+        const inputElem = document.getElementById(fieldId);
+        if (errElem) errElem.textContent = message;
+        if (inputElem) inputElem.classList.add("input-error");
+      }
+
+      function clearFieldError(fieldId) {
+        const errElem = document.querySelector(`[data-error-for="${fieldId}"]`);
+        const inputElem = document.getElementById(fieldId);
+        if (errElem) errElem.textContent = "";
+        if (inputElem) inputElem.classList.remove("input-error");
+      }
+
+      ["fullName", "phone", "age", "level", "email", "wilaya", "country", "payment", "agree"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => clearFieldError(id));
+          el.addEventListener("change", () => clearFieldError(id));
+        }
+      });
+
+      const regForm = document.getElementById("regForm");
+      if (regForm) {
+        regForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const isInside = getLocationType() === "inside";
+          const fullName = document.getElementById("fullName").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const age = document.getElementById("age").value;
+          const level = document.getElementById("level").value;
+          const email = document.getElementById("email").value.trim();
+          const wilayaVal = document.getElementById("wilaya").value;
+          const countryVal = document.getElementById("country").value.trim();
+          const payment = document.getElementById("payment").value;
+          const agree = document.getElementById("agree").checked;
+
+          const msgs = currentLang === "ar" ? {
+            fullName: "يرجى كتابة الاسم الكامل",
+            phone: "يرجى كتابة رقم الهاتف",
+            age: "يرجى اختيار الفئة العمرية",
+            level: "يرجى اختيار مستواك في الإنجليزية",
+            email: "يرجى كتابة البريد الإلكتروني",
+            wilaya: "يرجى اختيار ولايتك",
+            country: "يرجى كتابة اسم البلد",
+            payment: "يرجى اختيار طريقة الدفع",
+            agree: "يجب الموافقة على الشروط أولاً"
+          } : {
+            fullName: "Please enter your full name",
+            phone: "Please enter your phone number",
+            age: "Please select your age range",
+            level: "Please select your English level",
+            email: "Please enter your email address",
+            wilaya: "Please select your wilaya",
+            country: "Please enter your country",
+            payment: "Please select a payment method",
+            agree: "You must agree to the terms first"
+          };
+
+          let isValid = true;
+          let firstInvalid = null;
+
+          function check(id, condition) {
+            if (!condition) {
+              setFieldError(id, msgs[id]);
+              if (!firstInvalid) firstInvalid = document.getElementById(id);
+              isValid = false;
+            } else {
+              clearFieldError(id);
+            }
+          }
+
+          check("fullName", Boolean(fullName));
+          check("phone", Boolean(phone));
+          check("age", Boolean(age));
+          check("level", Boolean(level));
+          check("email", Boolean(email));
+          if (isInside) {
+            check("wilaya", Boolean(wilayaVal));
+          } else {
+            check("country", Boolean(countryVal));
+          }
+          check("payment", Boolean(payment));
+          check("agree", agree);
+
+          if (!isValid) {
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          const finalLocation = isInside ? wilayaVal : `خارج الجزائر — ${countryVal}`;
+          const finalPriceText = isInside ? `${PRICE_DZD} دج` : `$${PRICE_USD} USD`;
+
+          const newRecord = {
+            id: Date.now(),
+            timestamp: new Date().toLocaleString("ar-DZ"),
+            fullName,
+            phone,
+            age,
+            level,
+            email,
+            wilaya: finalLocation,
+            payment
+          };
+
+          // Send to Google Sheets
+          fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newRecord)
+          }).catch(err => console.error("Google Sheets error:", err));
+
+          // WhatsApp Message
+          const waMessage = `مرحباً SPEAKEASY، أريد تأكيد تسجيلي في الدورة:
+- الاسم: ${fullName}
+- الهاتف: ${phone}
+- العمر: ${age}
+- المستوى: ${level}
+- البريد: ${email}
+- المكان: ${finalLocation}
+- السعر: ${finalPriceText}
+- طريقة الدفع: ${payment}`;
+
+          const waUrl = buildWhatsAppUrl(WHATSAPP_NUMBER, waMessage);
+
+          document.getElementById("formSuccess").hidden = false;
+          document.getElementById("waFallback").href = waUrl;
+
+          window.open(waUrl, "_blank", "noopener");
+          regForm.reset();
+          updateLocationAndPaymentUI();
+        });
+      }
+
+      const yearElem = document.getElementById("year");
+      if (yearElem) yearElem.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
