@@ -478,9 +478,9 @@
     /* ================= TEACHERS ================= */
     .teachers-grid {
       display: grid;
-      grid-template-columns: minmax(290px, 460px);
-      justify-content: center;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 26px;
+      align-items: stretch;
     }
     .teacher-card {
       background: var(--surface);
@@ -526,6 +526,33 @@
     .teacher-body { padding: 24px; flex: 1; }
     .teacher-body h3 { font-size: 1.22rem; font-weight: 800; color: var(--blue-900); margin-bottom: 8px; }
     .teacher-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Big Blue SPEAKEASY Showcase Box */
+    .speakeasy-brand-box {
+      background: var(--surface);
+      border: 2px solid var(--blue-700);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .speakeasy-brand-box:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .speakeasy-big-title {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--blue-700);
+      line-height: 1.1;
+      text-transform: uppercase;
+      text-shadow: 0 6px 20px rgba(29, 78, 216, 0.22);
+      direction: ltr;
+    }
 
     /* ================= REGISTRATION ================= */
     .section-tint {
@@ -768,6 +795,7 @@
       .form-row { grid-template-columns: 1fr; }
       .reg-form { padding: 20px; }
       .teacher-photo { height: 320px; }
+      .speakeasy-brand-box { min-height: 220px; }
     }
 
     @media (max-width: 520px) {
@@ -936,6 +964,10 @@
             <p data-ar="مؤسس أكاديمية SPEAKEASY ومدرب اللغة الإنجليزية — يرافقك خطوة بخطوة لتتحدث بثقة وطلاقة." data-en="Founder of SPEAKEASY academy and English trainer — guiding you step by step to speak with confidence and fluency.">مؤسس أكاديمية SPEAKEASY ومدرب اللغة الإنجليزية — يرافقك خطوة بخطوة لتتحدث بثقة وطلاقة.</p>
           </div>
         </article>
+
+        <div class="speakeasy-brand-box">
+          <span class="speakeasy-big-title">SPEAKEASY</span>
+        </div>
       </div>
     </div>
   </section>
