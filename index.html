@@ -475,7 +475,7 @@
     .benefit-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
     .benefit-card p { color: rgba(255, 255, 255, 0.82); font-size: 0.94rem; }
 
-    /* ================= TEACHERS ================= */
+    /* ================= TEACHERS & COURSE BOOK ================= */
     .teachers-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -511,6 +511,9 @@
       object-position: center;
       border-radius: 12px;
     }
+    .book-cover-photo img {
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
     .teacher-badge {
       position: absolute;
       bottom: 14px;
@@ -523,36 +526,12 @@
       font-weight: 800;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
     }
+    .book-badge {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-600));
+    }
     .teacher-body { padding: 24px; flex: 1; }
     .teacher-body h3 { font-size: 1.22rem; font-weight: 800; color: var(--blue-900); margin-bottom: 8px; }
     .teacher-body p { color: var(--text-muted); font-size: 0.95rem; }
-
-    /* Big Blue SPEAKEASY Showcase Box */
-    .speakeasy-brand-box {
-      background: var(--surface);
-      border: 2px solid var(--blue-700);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      min-height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      text-align: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .speakeasy-brand-box:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    .speakeasy-big-title {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      color: var(--blue-700);
-      line-height: 1.1;
-      text-transform: uppercase;
-      text-shadow: 0 6px 20px rgba(29, 78, 216, 0.22);
-      direction: ltr;
-    }
 
     /* ================= REGISTRATION ================= */
     .section-tint {
@@ -795,7 +774,6 @@
       .form-row { grid-template-columns: 1fr; }
       .reg-form { padding: 20px; }
       .teacher-photo { height: 320px; }
-      .speakeasy-brand-box { min-height: 220px; }
     }
 
     @media (max-width: 520px) {
@@ -949,9 +927,9 @@
 
   <section class="section" id="teachers">
     <div class="container">
-      <p class="section-kicker" data-ar="فريقنا" data-en="Our Team">فريقنا</p>
-      <h2 class="section-title" data-ar="تعرّف على مدربك" data-en="Meet your instructor">تعرّف على مدربك</h2>
-      <p class="section-sub" data-ar="مدرب محترف في خدمتك طوال الدورة." data-en="Professional instructor dedicated to your progress throughout the course.">مدرب محترف في خدمتك طوال الدورة.</p>
+      <p class="section-kicker" data-ar="فريقنا ومنهجنا" data-en="Our Team & Book">فريقنا ومنهجنا</p>
+      <h2 class="section-title" data-ar="تعرّف على مدربك وكتاب الدورة" data-en="Meet your instructor & course book">تعرّف على مدربك وكتاب الدورة</h2>
+      <p class="section-sub" data-ar="مدرب محترف ومنهج عملي مصمم لتطوير محادثتك طوال الدورة." data-en="A professional instructor and a practical student's book designed to elevate your speaking skills.">مدرب محترف ومنهج عملي مصمم لتطوير محادثتك طوال الدورة.</p>
 
       <div class="teachers-grid">
         <article class="teacher-card">
@@ -965,9 +943,16 @@
           </div>
         </article>
 
-        <div class="speakeasy-brand-box">
-          <span class="speakeasy-big-title">SPEAKEASY</span>
-        </div>
+        <article class="teacher-card">
+          <div class="teacher-photo book-cover-photo">
+            <img src="assets/غلاف كتاب SPEAKEASY لتعلّم الإنجليزية.png" alt="SPEAKEASY English for Real Life A2-B1 Student's Book" loading="lazy">
+            <span class="teacher-badge book-badge" data-ar="كتاب الدورة A2-B1" data-en="A2–B1 Student's Book">كتاب الدورة A2-B1</span>
+          </div>
+          <div class="teacher-body">
+            <h3 data-ar="كتاب SPEAKEASY — الإنجليزية للحياة الواقعية" data-en="SPEAKEASY — English for Real Life">كتاب SPEAKEASY — الإنجليزية للحياة الواقعية</h3>
+            <p data-ar="كتاب الطالب (مستوى A2–B1) لممارسة المحادثة بثقة، اكتساب المفردات، واستعمال العبارات اليومية للتواصل بشكل طبيعي." data-en="A2–B1 Student's Book designed to help you speak confidently, learn vocabulary, use useful phrases, and communicate naturally.">كتاب الطالب (مستوى A2–B1) لممارسة المحادثة بثقة، اكتساب المفردات، واستعمال العبارات اليومية للتواصل بشكل طبيعي.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
